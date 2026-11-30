@@ -12,6 +12,8 @@ import { CHAPTER_VALUES, getHomeFaqs } from "@/lib/content";
 import { getChapterSettings, getGalleryItems, getPublishedEvents, getPublishedNews } from "@/lib/public-data";
 import { buildMetadata, faqNode, jsonLdGraph, organizationNode, pageNode, websiteNode } from "@/lib/seo";
 import { formatEventWhen, splitEvents } from "@/lib/utils";
+import ContactStrip from "@/components/ContactStrip";
+import { JOIN_LABEL } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -61,7 +63,7 @@ export default async function HomePage() {
             <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">{settings.about_summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/join" className={buttonClass("primary", "lg")}>
-                Join the chapter
+                {JOIN_LABEL}
               </Link>
               <Link href="/events" className={buttonClass("outline", "lg")}>
                 See upcoming events
@@ -81,40 +83,42 @@ export default async function HomePage() {
                 className="h-auto w-full max-w-[225px]"
               />
             </div>
-          <aside aria-label="Next event" className="rounded-xl border bg-card p-6 shadow-sm">
-            {nextEvent ? (
-              <>
-                <p className="text-sm font-semibold text-primary">Next event</p>
-                <h2 className="mt-2 text-2xl">
-                  <Link href={`/events/${nextEvent.slug}`} className="hover:underline">
-                    {nextEvent.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {formatEventWhen(nextEvent.start_time, nextEvent.end_time)}
-                </p>
-                <p className="text-sm text-muted-foreground">{nextEvent.location}</p>
-                <Link
-                  href={`/events/${nextEvent.slug}`}
-                  className="mt-4 inline-flex text-sm font-semibold text-primary underline-offset-4 hover:underline"
-                >
-                  View event details
-                </Link>
-              </>
-            ) : (
-              <div className="flex flex-col items-start gap-4">
-                <div>
-                  <p className="font-semibold">No events scheduled right now</p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    New activities are announced here and by email to members.
+            <aside aria-label="Next event" className="rounded-xl border bg-card p-6 shadow-sm">
+              {nextEvent ? (
+                <>
+                  <p className="text-sm font-semibold text-primary">Next event</p>
+                  <h2 className="mt-2 text-2xl">
+                    <Link href={`/events/${nextEvent.slug}`} className="hover:underline">
+                      {nextEvent.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {formatEventWhen(nextEvent.start_time, nextEvent.end_time)}
                   </p>
+                  <p className="text-sm text-muted-foreground">{nextEvent.location}</p>
+                  <Link
+                    href={`/events/${nextEvent.slug}`}
+                    className="mt-4 inline-flex text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    View event details
+                  </Link>
+                </>
+              ) : (
+                <div className="flex flex-col items-start gap-4">
+                  <div>
+                    <p className="font-semibold">No events scheduled right now</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      New activities are announced here and by email to members.
+                    </p>
+                  </div>
                 </div>
-              </div>
-            )}
-          </aside>
+              )}
+            </aside>
           </div>
         </div>
       </section>
+
+      <ContactStrip />
 
       <section aria-labelledby="values-heading" className="container py-12 sm:py-16">
         <h2 id="values-heading">What we stand for</h2>
@@ -210,7 +214,7 @@ export default async function HomePage() {
             href="/join"
             className="mt-6 inline-flex h-11 items-center justify-center rounded-md bg-background px-6 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
-            Apply to join
+            {JOIN_LABEL}
           </Link>
         </div>
       </section>
