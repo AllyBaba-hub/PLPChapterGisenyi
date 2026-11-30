@@ -4,13 +4,14 @@ import { isValidEmail, normalizeEmail } from "@/lib/auth-validation";
    EmailJS helper — free tier: 200 requests/month, 2 templates, 1 request/sec.
 
    Template 1 ("activity")  → NEXT_PUBLIC_EMAILJS_ACTIVITY_TEMPLATE_ID
-     Variables: {{to_email}} (To field), {{bcc}} (Bcc field), {{subject}}, {{title}},
-                {{message}}, {{priority_label}}, {{event_date}}, {{event_location}},
-                {{action_url}}, {{action_label}}, {{chapter_name}}, {{reply_to}}
+     Variables: {{email}} (To field), {{bcc}} (Bcc field), {{title}}, {{summary}},
+                {{url}}
    Template 2 ("account")   → NEXT_PUBLIC_EMAILJS_ACCOUNT_TEMPLATE_ID
-     Variables: {{to_email}}, {{to_name}}, {{subject}}, {{heading}}, {{message}},
-                {{details}}, {{member_code}}, {{action_url}}, {{action_label}},
-                {{chapter_name}}, {{reply_to}}
+     Variables: {{email}} (To field), {{to_name}}, {{status}}, {{member_code}},
+                {{notes}}, {{portal_url}}
+
+   Extra params (to_email, subject, message, etc.) are also sent so the code
+   keeps working if a template is later edited to use them.
 
    Quota safety:
      • All requests run through one serialized queue spaced ≥ 1.1 s apart.
@@ -57,7 +58,7 @@ export const QUOTA_CEILING: Record<EmailTemplateKey, number> = {
 };
 
 const DEFAULT_CHAPTER_NAME = "PLP Chapter Gisenyi";
-const DEFAULT_CHAPTER_EMAIL = "gisenyi@plpyouth.org";
+const DEFAULT_CHAPTER_EMAIL = "plpgisenyichapter@gmail.com";
 
 /* ------------------------------------------------------------------ config */
 
@@ -207,6 +208,9 @@ async function postToEmailJs(
   if (response.status === 429) {
     throw new EmailJsError("rate_limited", "EmailJS rate limit reached.", 429);
   }
+
+  const detail = await response.text().catch(() => "");
+  console.error("EmailJS rejected request", response.status, detail);
   throw new EmailJsError(
     "rejected",
     `EmailJS rejected the request (HTTP ${response.status}). Check the service, template and key settings.`,
@@ -357,16 +361,21 @@ export async function sendActivityEmail(
   assertQuota("activity", chunks.length, options.knownMonthlyUsage);
 
   const chapterEmail = cleanLine(input.chapterEmail, 254) || DEFAULT_CHAPTER_EMAIL;
+  const actionUrl = cleanLine(input.actionUrl, 500);
   const baseParams: Record<string, string> = {
+    // The templates use {{email}} in the "To Email" field.
+    email: chapterEmail,
     to_email: chapterEmail,
     reply_to: chapterEmail,
     subject,
     title,
+    summary: message,
+    url: actionUrl,
     message,
     priority_label: PRIORITY_LABELS[input.priority ?? "normal"],
     event_date: cleanLine(input.eventDate, 200),
     event_location: cleanLine(input.eventLocation, 200),
-    action_url: cleanLine(input.actionUrl, 500),
+    action_url: actionUrl,
     action_label: cleanLine(input.actionLabel, 80) || (input.actionUrl ? "View details" : ""),
     chapter_name: cleanLine(input.chapterName, 100) || DEFAULT_CHAPTER_NAME,
   };
@@ -433,6 +442,14 @@ export const ROLE_LABELS: Record<string, string> = {
   member: "Member",
   admin: "Administrator",
   super_admin: "Super administrator",
+};
+
+const STATUS_LABELS: Record<AccountNoticeKind, string> = {
+  application_approved: "Membership approved",
+  application_rejected: "Application not approved",
+  account_suspended: "Suspended",
+  account_reactivated: "Active",
+  role_changed: "Role updated",
 };
 
 interface NoticeCopy {
@@ -507,17 +524,23 @@ export async function sendAccountNotice(
   const siteUrl = resolveSiteUrl(input.siteUrl);
   const explicitUrl = cleanLine(input.actionUrl, 500);
   const actionUrl = explicitUrl || (siteUrl ? `${siteUrl}${copy.actionPath}` : "");
+  const reason = cleanText(input.reason ?? undefined, 1000);
 
   await sendTemplate(
     "account",
     {
+      // The templates use {{email}} in the "To Email" field.
+      email: to,
       to_email: to,
       to_name: name,
       reply_to: chapterEmail,
       subject: copy.subject,
       heading: copy.heading,
       message: copy.message,
-      details: cleanText(input.reason ?? undefined, 1000),
+      status: STATUS_LABELS[input.kind],
+      notes: reason || copy.message,
+      portal_url: actionUrl,
+      details: reason,
       member_code: cleanLine(input.memberCode ?? undefined, 40),
       action_url: actionUrl,
       action_label: actionUrl ? copy.actionLabel : "",
