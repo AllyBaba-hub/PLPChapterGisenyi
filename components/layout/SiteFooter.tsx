@@ -1,78 +1,124 @@
 import Link from "next/link";
-import { DEVELOPER_CREDIT, SITE_CONTACT } from "@/lib/site";
+import BrandLogo from "@/components/brand/BrandLogo";
+import DeveloperCredit from "@/components/brand/DeveloperCredit";
 import { InstagramIcon } from "@/components/ContactStrip";
+import { PRIMARY_NAV } from "@/components/layout/nav-links";
+import type { ChapterSettings } from "@/lib/public-data";
+import { PARENT_SITE_URL } from "@/lib/seo";
+import { JOIN_LABEL, SITE_CONTACT } from "@/lib/site";
+import { socialLabel } from "@/lib/utils";
 
-export function SiteFooter() {
+const linkClass =
+  "rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+export function SiteFooter({ settings }: { settings: ChapterSettings }) {
+  const socials = Object.entries(settings.social_links).filter(
+    ([key, url]) => !key.toLowerCase().includes("instagram") && !String(url).includes("instagram.com")
+  );
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="container grid gap-8 py-10 sm:grid-cols-3">
+    <footer className="border-t bg-secondary/50">
+      <div className="container grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <p className="text-base font-semibold text-foreground">PLP Chapter Gisenyi</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            A decentralized district chapter of Peace and Love Proclaimers serving Gisenyi, Rubavu District, Rwanda.
-          </p>
+          <BrandLogo size={52} />
+          <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">{settings.about_summary}</p>
         </div>
 
-        <nav aria-label="Footer" className="text-sm">
-          <p className="font-semibold text-foreground">Explore</p>
-          <ul className="mt-2 space-y-1 text-muted-foreground">
-            <li><Link className="hover:text-primary" href="/about">About</Link></li>
-            <li><Link className="hover:text-primary" href="/events">Events</Link></li>
-            <li><Link className="hover:text-primary" href="/news">News</Link></li>
-            <li><Link className="hover:text-primary" href="/gallery">Gallery</Link></li>
-            <li><Link className="hover:text-primary" href="/join">Join us</Link></li>
-            <li><Link className="hover:text-primary" href="/contact">Contact</Link></li>
+        <nav aria-label="Explore">
+          <h2 className="text-sm font-semibold text-foreground sm:text-sm">Explore</h2>
+          <ul className="mt-4 space-y-2">
+            {PRIMARY_NAV.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        <address className="text-sm not-italic">
-          <p className="font-semibold text-foreground">Contact</p>
-          <ul className="mt-2 space-y-2 text-muted-foreground">
+        <nav aria-label="Membership">
+          <h2 className="text-sm font-semibold text-foreground sm:text-sm">Membership</h2>
+          <ul className="mt-4 space-y-2">
             <li>
-              <a className="hover:text-primary" href={SITE_CONTACT.phoneHref}>
-                {SITE_CONTACT.phoneDisplay}
-              </a>
+              <Link href="/join" className={linkClass}>
+                {JOIN_LABEL}
+              </Link>
             </li>
             <li>
+              <Link href="/login" className={linkClass}>
+                Member sign in
+              </Link>
+            </li>
+            <li>
+              <Link href="/forgot-password" className={linkClass}>
+                Forgot password
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="text-sm font-semibold text-foreground sm:text-sm">Contact</h2>
+          <address className="mt-4 space-y-2 text-sm not-italic text-muted-foreground">
+            <p>{settings.district_location}</p>
+            <p>
+              <a href={`mailto:${settings.contact_email}`} className={linkClass}>
+                {settings.contact_email}
+              </a>
+            </p>
+            <p>
+              <a href={SITE_CONTACT.phoneHref} className={linkClass}>
+                {SITE_CONTACT.phoneDisplay}
+              </a>
+            </p>
+            <p>
               <a
-                className="inline-flex items-center gap-2 hover:text-primary"
                 href={SITE_CONTACT.instagramUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
+                className={`${linkClass} inline-flex items-center gap-2`}
               >
                 <InstagramIcon className="h-4 w-4" />
                 {SITE_CONTACT.instagramHandle}
               </a>
-            </li>
-          </ul>
-        </address>
+            </p>
+          </address>
+          {socials.length > 0 ? (
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2" aria-label="Social media">
+              {socials.map(([key, url]) => (
+                <li key={key}>
+                  <a href={url} target="_blank" rel="noopener noreferrer me" className={linkClass}>
+                    {socialLabel(key)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
 
-      <div className="border-t border-border">
-        <p className="container pt-4 text-center text-xs text-muted-foreground">
-          © {year} PLP Chapter Gisenyi. All rights reserved.
-        </p>
-        <p className="container pb-5 pt-1 text-center text-xs text-muted-foreground">
-          {DEVELOPER_CREDIT.label}{" "}
-          {DEVELOPER_CREDIT.name &&
-            (DEVELOPER_CREDIT.url ? (
-              <a
-                href={DEVELOPER_CREDIT.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-primary hover:underline"
-              >
-                {DEVELOPER_CREDIT.name}
-              </a>
-            ) : (
-              <span className="font-medium text-foreground">{DEVELOPER_CREDIT.name}</span>
-            ))}
-        </p>
+      <div className="border-t">
+        <div className="container space-y-1 py-6 text-center text-xs text-muted-foreground">
+          <p>
+            © {year} {settings.chapter_name}. A chapter of {settings.parent_organization}.
+          </p>
+          <p>
+            <a
+              href={PARENT_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              plpyouth.org
+            </a>
+          </p>
+        </div>
+        <div className="container flex justify-center pb-6 text-center text-xs text-muted-foreground">
+          <DeveloperCredit />
+        </div>
       </div>
     </footer>
   );
 }
-
-export default SiteFooter;
