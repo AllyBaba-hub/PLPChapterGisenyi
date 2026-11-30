@@ -1,4 +1,4 @@
-import Link from "next/link";
+export function SiteFooter() {
 import { DEVELOPER_CREDIT, SITE_CONTACT } from "@/lib/site";
 import { InstagramIcon } from "@/components/ContactStrip";
 
@@ -74,3 +74,4 @@ export default function SiteFooter() {
     </footer>
   );
 }
+export default SiteFooter;
