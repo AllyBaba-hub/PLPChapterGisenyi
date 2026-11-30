@@ -1,13 +1,13 @@
-export function SiteFooter() {
+import Link from "next/link";
 import { DEVELOPER_CREDIT, SITE_CONTACT } from "@/lib/site";
 import { InstagramIcon } from "@/components/ContactStrip";
 
-export default function SiteFooter() {
+export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+      <div className="container grid gap-8 py-10 sm:grid-cols-3">
         <div>
           <p className="text-base font-semibold text-foreground">PLP Chapter Gisenyi</p>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -51,10 +51,10 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-4 pt-4 text-center text-xs text-muted-foreground">
+        <p className="container pt-4 text-center text-xs text-muted-foreground">
           © {year} PLP Chapter Gisenyi. All rights reserved.
         </p>
-        <p className="mx-auto max-w-6xl px-4 pb-5 pt-1 text-center text-xs text-muted-foreground">
+        <p className="container pb-5 pt-1 text-center text-xs text-muted-foreground">
           {DEVELOPER_CREDIT.label}{" "}
           {DEVELOPER_CREDIT.name &&
             (DEVELOPER_CREDIT.url ? (
@@ -74,4 +74,5 @@ export default function SiteFooter() {
     </footer>
   );
 }
+
 export default SiteFooter;
