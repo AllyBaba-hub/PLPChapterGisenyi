@@ -63,9 +63,9 @@ export function SiteFooter({ settings }: { settings: ChapterSettings }) {
           <h2 className="text-sm font-semibold text-foreground sm:text-sm">Contact</h2>
           <address className="mt-4 space-y-2 text-sm not-italic text-muted-foreground">
             <p>{settings.district_location}</p>
-            <p>
-              <a href={`mailto:${settings.contact_email}`} className={linkClass}>
-                {settings.contact_email}
+                        <p>
+              <a href={SITE_CONTACT.emailHref} className={linkClass}>
+                {SITE_CONTACT.email}
               </a>
             </p>
             <p>
