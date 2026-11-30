@@ -1,0 +1,34 @@
+# PLP Chapter Gisenyi
+
+> PLP Chapter Gisenyi is the decentralized district chapter of Peace and Love Proclaimers (PLP) in Gisenyi, Rubavu District, Rwanda. PLP is a youth-led organization founded in Rwanda in 2007 that works on peacebuilding, unity, reconciliation and youth leadership. The chapter publishes its news and events, keeps a photo and video gallery, accepts online membership applications and runs a member portal.
+
+All paths below are relative to the site origin that serves this file. Public pages can be cited; /member, /admin and /api are private and not for crawling.
+
+## Key facts
+
+- Name: PLP Chapter Gisenyi (also: Peace and Love Proclaimers Gisenyi, PLP Rubavu youth)
+- Parent organization: Peace and Love Proclaimers (PLP), https://plpyouth.org, founded in Rwanda in 2007
+- Location: Gisenyi, Rubavu District, Rwanda
+- Focus: peacebuilding, unity, reconciliation, youth leadership, community service
+- Contact email: gisenyi@plpyouth.org (the current address is also listed on /contact)
+
+## Public pages
+
+- [Home](/): Chapter overview, next event, latest news and frequently asked questions
+- [About](/about): Who the chapter is, its mission and values, and answers to common questions
+- [Events](/events): Upcoming and past chapter activities; each event has its own page at /events/{slug}
+- [News](/news): News and updates from the chapter; each article has its own page at /news/{slug}
+- [Gallery](/gallery): Photos and videos from chapter activities
+- [Join](/join): How to apply for membership and the online application form
+- [Contact](/contact): Contact details and a message form for chapter leadership
+
+## Frequently asked questions
+
+- What is PLP Chapter Gisenyi? A decentralized district chapter of Peace and Love Proclaimers serving young people in Gisenyi, Rubavu District, Rwanda.
+- How to join Peace and Love Proclaimers in Gisenyi? Submit the online application on /join. Chapter leaders review it, and approved members can sign in to the member portal.
+- Where can I find upcoming activities? On /events.
+
+## Machine-readable resources
+
+- [Sitemap](/sitemap.xml): All public pages, including published events and news
+- [Robots](/robots.txt): Crawl rules
