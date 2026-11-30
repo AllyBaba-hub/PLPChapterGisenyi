@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import BrandLogo from "@/components/brand/BrandLogo";
 import { PRIMARY_NAV } from "@/components/layout/nav-links";
 import { buttonClass } from "@/components/ui/styles";
+import { JOIN_LABEL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string): boolean {
@@ -60,7 +61,7 @@ export function SiteHeader() {
             Sign in
           </Link>
           <Link href="/join" className={buttonClass("primary")}>
-            Join the chapter
+            {JOIN_LABEL}
           </Link>
         </div>
 
@@ -102,7 +103,7 @@ export function SiteHeader() {
                 Sign in
               </Link>
               <Link href="/join" className={buttonClass("primary")}>
-                Join
+                {JOIN_LABEL}
               </Link>
             </div>
           </nav>
